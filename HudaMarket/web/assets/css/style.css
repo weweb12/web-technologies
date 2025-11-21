@@ -1,0 +1,398 @@
+/* =========================================================
+   Huda Market - Base Styles
+   Simple, clean layout using only plain CSS (no frameworks).
+   Colors inspired by your logo / hero banner.
+   ========================================================= */
+
+/* ---------- Global ---------- */
+
+:root {
+    --color-gold: #8b7a1e;
+    --color-gold-light: #f5f0df;
+    --color-deep-green: #133c32;
+    --color-text-main: #222222;
+    --color-text-muted: #666666;
+    --radius-card: 10px;
+    --shadow-soft: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--color-gold-light);
+    color: var(--color-text-main);
+}
+
+/* Utility container */
+.page-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+}
+
+/* ---------- Top Bar / Navbar ---------- */
+
+.top-bar {
+    background-color: var(--color-gold);
+    color: #ffffff;
+}
+
+.top-bar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* Brand (logo + text) */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    height: 52px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-weight: bold;
+    font-size: 22px;
+}
+
+.brand-tagline {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* Navigation */
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 16px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    display: inline-block;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.nav-link.active {
+    background-color: #ffffff;
+    color: var(--color-deep-green);
+}
+
+/* Simple dropdown for categories */
+.nav-has-dropdown {
+    position: relative;
+}
+
+.nav-has-dropdown {
+    position: relative;
+}
+
+.nav-dropdown {
+    position: absolute;
+    top: 32px;
+    left: 0;
+    min-width: 220px;
+    background-color: #ffffff;
+    color: var(--color-text-main);
+    border-radius: 8px;
+    box-shadow: var(--shadow-soft);
+    padding: 6px 0;
+    list-style: none;
+    margin: 0;
+    display: none;              /* IMPORTANT: hidden by default */
+    z-index: 20;
+}
+.nav-has-dropdown:hover .nav-dropdown {
+    display: block;             /* show only when hovering Categories */
+}
+.nav-dropdown .nav-link {
+    color: var(--color-text-main);
+    border-radius: 0;
+    display: block;
+    padding: 8px 12px;
+}
+
+.nav-dropdown .nav-link:hover {
+    background-color: #f4f4f4;
+}
+/* ---------- Hero Section ---------- */
+
+.hero-section {
+    position: relative;
+    height: 260px;
+    background-image: url("../img/herobanner.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    background: linear-gradient(
+        to right,
+        rgba(19, 60, 50, 0.8),
+        rgba(19, 60, 50, 0.4),
+        rgba(19, 60, 50, 0.1)
+    );
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    color: #ffffff;
+}
+
+.hero-content h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+}
+
+.hero-content p {
+    margin: 0 0 16px;
+    max-width: 520px;
+    font-size: 14px;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: #ffffff;
+    color: var(--color-deep-green);
+}
+
+.btn-primary:hover {
+    background-color: #f4f4f4;
+}
+
+.btn-secondary {
+    background-color: var(--color-deep-green);
+    color: #ffffff;
+    opacity: 0.7;
+}
+
+.btn-secondary[disabled] {
+    cursor: default;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+    margin-top: 32px;
+}
+/* Special styling for the categories section */
+.section-categories {
+    margin-top: 40px;
+    padding: 28px 24px 30px;
+    border-radius: 18px;
+    background-image:
+        linear-gradient(120deg, rgba(19, 60, 50, 0.12), rgba(139, 122, 30, 0.08)),
+        url("../img/herobanner.png");   /* reuse your hero image */
+    background-size: cover;
+    background-position: center;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Make the text more readable on the soft background */
+.section-categories .section-header h2,
+.section-categories .section-header p {
+    color: #1f1f1f;
+}
+
+/* Slight white card effect on top of the background */
+.section-categories .category-card {
+    background-color: rgba(255, 255, 255, 0.96);
+}
+
+.section-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.section-header p {
+    margin: 4px 0 16px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+/* ---------- Cards / Grids ---------- */
+
+.card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+/* Make the whole row align to the same height */
+.card-grid.product-grid {
+    align-items: stretch;
+}
+/* Category cards and product cards share the same base style */
+.card {
+    background-color: #ffffff;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+}
+
+/* Category cards */
+.category-card {
+    flex: 1 1 210px;
+    max-width: 260px;
+}
+
+/* Product cards */
+.product-card {
+    flex: 1 1 220px;
+    max-width: 250px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+/* Image on top of the product card */
+.card-image-wrapper {
+    width: 100%;
+    height: 180px;              /* fixed height for all product images */
+    overflow: hidden;
+    background-color: #f7f7f7;  /* light background behind images */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;        /* show full image, don’t crop */
+    display: block;
+}
+
+.card-body {
+    padding: 12px 14px;
+    flex: 1 1 auto;             /* this makes the body grow to fill space */
+}
+
+.card-footer {
+    padding: 10px 14px 14px;
+    border-top: 1px solid #f0f0f0;
+}
+
+/* Product text */
+.product-title {
+    margin: 0 0 4px;
+    font-size: 15px;
+}
+
+.product-price {
+    margin: 0 0 6px;
+    font-weight: bold;
+    color: var(--color-deep-green);
+}
+
+.product-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+/* Links inside cards */
+.card-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--color-deep-green);
+    text-decoration: none;
+}
+
+.card-link:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Misc ---------- */
+
+.empty-text {
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+.site-footer {
+    background-color: #1f1f1f;
+    color: #aaaaaa;
+    padding: 14px 0;
+    margin-top: 24px;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.footer-small {
+    color: #777777;
+}
+
+/* ---------- Simple mobile tweaks ---------- */
+
+@media (max-width: 768px) {
+    .top-bar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .hero-content h1 {
+        font-size: 24px;
+    }
+
+    .card-grid {
+        justify-content: center;
+    }
+}
